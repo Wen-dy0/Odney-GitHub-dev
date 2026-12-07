@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wendy Dev – Développeur junior</title>
+<meta name="description" content="Portfolio de Wendy Dev, développeur junior : projets, compétences et contact.">
+<style>
+:root{--fond:#eef2f6;--carte:#fff;--texte:#14213d;--discret:#566478;--accent:#0b7285;--accent-t:#fff;--bord:#d5dde6;--ok:#1b8a4b;--err:#c0392b}
+:root[data-theme="dark"]{--fond:#0e1621;--carte:#162232;--texte:#e8eef5;--discret:#9bacbf;--accent:#3bc9db;--accent-t:#0e1621;--bord:#27374a;--ok:#4cd08a;--err:#ff7b6b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--texte);line-height:1.65}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+.btn{font:inherit;font-weight:600;display:inline-block;text-decoration:none;cursor:pointer;border-radius:8px;padding:10px 18px;border:2px solid var(--accent);background:var(--accent);color:var(--accent-t)}
+.btn.second{background:transparent;color:var(--accent)}
+.btn:disabled{opacity:.6;cursor:wait}
+/* en-tête */
+header.top{position:sticky;top:0;z-index:20;background:var(--carte);border-bottom:1px solid var(--bord)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-family:Georgia,serif;font-weight:700;font-size:1.2rem;color:var(--texte);text-decoration:none}
+nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+nav a{display:block;padding:8px 12px;border-radius:6px;text-decoration:none;color:var(--discret);font-weight:600}
+nav a:hover,nav a.actif{color:var(--accent);background:var(--fond)}
+.outils{display:flex;gap:8px}
+.icone{font:inherit;cursor:pointer;background:var(--fond);color:var(--texte);border:1px solid var(--bord);border-radius:8px;width:40px;height:40px}
+#menu{display:none}
+@media(max-width:720px){
+ #menu{display:block}
+ nav{position:absolute;left:0;right:0;top:60px;background:var(--carte);border-bottom:1px solid var(--bord);display:none}
+ nav.ouvert{display:block}
+ nav ul{flex-direction:column;padding:10px 20px}
+}
+/* sections */
+section{padding:56px 0 8px}
+h2{font-size:1.7rem;margin-bottom:18px}
+.hero{padding-top:64px}
+.hero h1{font-size:clamp(2rem,6vw,3.2rem)}
+.hero p{color:var(--discret);font-size:1.15rem;max-width:560px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.carte{background:var(--carte);border:1px solid var(--bord);border-radius:10px;padding:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.chips li{background:var(--carte);border:1px solid var(--bord);border-radius:999px;padding:5px 14px;font-weight:600;font-size:.95rem}
+.groupe{margin-bottom:16px}.groupe h3{font-size:1.05rem;margin-bottom:8px}
+/* projets */
+.filtres{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.filtres button{font:inherit;font-weight:600;cursor:pointer;background:var(--carte);color:var(--texte);border:1px solid var(--bord);border-radius:999px;padding:6px 16px}
+.filtres button[aria-pressed="true"]{background:var(--accent);color:var(--accent-t);border-color:var(--accent)}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.projet h3{font-size:1.15rem;margin-bottom:6px}
+.projet p{color:var(--discret);margin:0 0 12px}
+.projet .liens{display:flex;gap:14px;font-weight:600}
+.vide{color:var(--discret)}
+/* formulaire */
+form{display:grid;gap:14px}
+label{display:block;font-weight:600;margin-bottom:4px}
+input,textarea{width:100%;font:inherit;color:var(--texte);background:var(--fond);border:1px solid var(--bord);border-radius:8px;padding:10px 12px}
+input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--err)}
+textarea{min-height:130px;resize:vertical}
+.err{color:var(--err);font-size:.88rem;min-height:1.1em;margin:2px 0 0}
+.compteur{color:var(--discret);font-size:.85rem;text-align:right}
+.honey{position:absolute;left:-9999px}
+#statut{margin:0;font-weight:600;min-height:1.4em}
+#statut.ok{color:var(--ok)}#statut.erreur{color:var(--err)}
+.reseaux{display:flex;flex-wrap:wrap;gap:16px;margin-top:16px;font-weight:600}
+footer{margin-top:48px;padding:24px 0 40px;color:var(--discret);border-top:1px solid var(--bord);font-size:.92rem}
+#haut{position:fixed;right:18px;bottom:18px;display:none;z-index:15}
+#haut.visible{display:block}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--texte);color:var(--fond);padding:10px 18px;border-radius:8px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s;z-index:30}
+#toast.visible{opacity:1}
+</style>
+</head>
+<body>
+
+<header class="top">
+ <div class="wrap bar">
+  <a class="logo" href="#accueil">Wendy Dev</a>
+  <nav id="nav" aria-label="Navigation principale">
+   <ul>
+    <li><a href="#accueil">Accueil</a></li>
+    <li><a href="#apropos">À propos</a></li>
+    <li><a href="#competences">Compétences</a></li>
+    <li><a href="#projets">Projets</a></li>
+    <li><a href="#contact">Contact</a></li>
+   </ul>
+  </nav>
+  <div class="outils">
+   <button class="icone" id="theme" type="button" aria-label="Changer de thème">🌙</button>
+   <button class="icone" id="menu" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav">☰</button>
+  </div>
+ </div>
+</header>
+
+<main class="wrap">
+ <section id="accueil" class="hero">
+  <h1>Bonjour, je suis Wendy Dev</h1>
+  <p>Développeur junior, je construis des sites et des applications web.</p>
+  <div class="actions">
+   <a class="btn" href="#projets">Voir mes projets</a>
+   <a class="btn second" href="#contact">Me contacter</a>
+   <button class="btn second" id="copier" type="button">Copier mon courriel</button>
+  </div>
+ </section>
+
+ <section id="apropos">
+  <h2>À propos</h2>
+  <div class="carte"><p style="margin:0">Je suis Wendy Dev, développeur junior. Je me forme en continu et je réalise des projets pour progresser et construire mon portfolio. Modifiez ce texte pour raconter votre parcours.</p></div>
+ </section>
+
+ <section id="competences">
+  <h2>Compétences</h2>
+  <div id="liste-competences"></div>
+ </section>
+
+ <section id="projets">
+  <h2>Projets</h2>
+  <div class="filtres" id="filtres" role="group" aria-label="Filtrer les projets"></div>
+  <div class="grille" id="grille"></div>
+  <p class="vide" id="vide" hidden>Aucun projet dans cette catégorie.</p>
+ </section>
+
+ <section id="contact">
+  <h2>Envoyez-moi un message</h2>
+  <div class="carte">
+   <form id="formulaire" novalidate>
+    <input type="checkbox" name="botcheck" class="honey" tabindex="-1" autocomplete="off">
+    <div>
+     <label for="nom">Votre nom</label>
+     <input id="nom" name="name" type="text" autocomplete="name" required>
+     <p class="err" id="e-nom"></p>
+    </div>
+    <div>
+     <label for="courriel">Votre courriel</label>
+     <input id="courriel" name="email" type="email" autocomplete="email" required>
+     <p class="err" id="e-courriel"></p>
+    </div>
+    <div>
+     <label for="message">Votre message</label>
+     <textarea id="message" name="message" maxlength="1000" required></textarea>
+     <div class="compteur"><span id="nb">0</span>/1000</div>
+     <p class="err" id="e-message"></p>
+    </div>
+    <button class="btn" type="submit" id="envoyer" style="justify-self:start">Envoyer le message</button>
+    <p id="statut" role="status" aria-live="polite"></p>
+   </form>
+  </div>
+  <div class="reseaux" id="reseaux"></div>
+ </section>
+</main>
+
+<footer><div class="wrap">© <span id="annee"></span> Wendy Dev. Site hébergé sur GitHub Pages.</div></footer>
+
+<button class="btn" id="haut" type="button" aria-label="Retour en haut">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/openpgp@5.11.2/dist/openpgp.min.js"></script>
+<script>
+/* ============ À PERSONNALISER ============ */
+const CONFIG = {
+  email: "wendyodney1@gmail.com",
+  github: "https://github.com/Odney-GitHub-dev",
+  linkedin: "",                         // laissez vide pour masquer
+  cleWeb3Forms: "4a20addc-fa88-436b-9a74-db36e084ee93",  // clé gratuite sur web3forms.com
+  // Chiffrement de bout en bout (optionnel) : collez ici votre CLÉ PUBLIQUE PGP
+  // (le bloc qui commence par -----BEGIN PGP PUBLIC KEY BLOCK-----).
+  // Laissez vide pour envoyer sans chiffrement de bout en bout (HTTPS seulement).
+  clePublique: ``
+};
+const COMPETENCES = {
+  "Front-end": ["HTML", "CSS", "JavaScript"],
+  "Outils": ["Git", "GitHub", "VS Code"],
+  "En apprentissage": ["React", "Node.js"]
+};
+const PROJETS = [
+  { titre: "IFMT Plus SIGA", cat: "Application", desc: "Application de gestion scolaire pour suivre les élèves, les classes et l'administration d'un établissement au même endroit.", code: "#", demo: "" },
+  { titre: "IFMT Plus", cat: "Site web", desc: "Site web de mon école informatique, IFMT Plus (Informatique Plus) : présentation de l'école, de ses formations et de ses contacts.", code: "#", demo: "" },
+  { titre: "Saut-d'Eau en image", cat: "Culturel", desc: "Projet culturel en images pour valoriser la ville de Saut-d'Eau, où j'ai grandi, et faire découvrir son identité et ses traditions.", code: "#", demo: "" }
+];
+/* ========================================= */
+
+const $ = (id) => document.getElementById(id);
+function toast(txt){ const t=$("toast"); t.textContent=txt; t.classList.add("visible"); setTimeout(()=>t.classList.remove("visible"),2200); }
+
+/* Thème clair / sombre (mémorisé) */
+function appliquerTheme(m){ document.documentElement.dataset.theme=m; $("theme").textContent = m==="dark" ? "☀️" : "🌙"; }
+let theme; try{ theme = localStorage.getItem("theme"); }catch(e){}
+if(!theme) theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+appliquerTheme(theme);
+$("theme").addEventListener("click",()=>{
+  theme = document.documentElement.dataset.theme==="dark" ? "light" : "dark";
+  appliquerTheme(theme);
+  try{ localStorage.setItem("theme",theme); }catch(e){}
+});
+
+/* Menu mobile */
+const nav=$("nav"), menu=$("menu");
+function fermerMenu(){ nav.classList.remove("ouvert"); menu.setAttribute("aria-expanded","false"); }
+menu.addEventListener("click",()=>{ const o=nav.classList.toggle("ouvert"); menu.setAttribute("aria-expanded",String(o)); });
+nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",fermerMenu));
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") fermerMenu(); });
+
+/* Lien actif selon la section visible */
+const liens=[...nav.querySelectorAll("a")];
+const obs=new IntersectionObserver(entrees=>{
+  entrees.forEach(en=>{ if(en.isIntersecting){
+    liens.forEach(l=>l.classList.toggle("actif", l.getAttribute("href")==="#"+en.target.id));
+  }});
+},{rootMargin:"-40% 0px -55% 0px"});
+document.querySelectorAll("main section").forEach(s=>obs.observe(s));
+
+/* Compétences */
+const zc=$("liste-competences");
+Object.entries(COMPETENCES).forEach(([groupe,items])=>{
+  const g=document.createElement("div"); g.className="groupe";
+  const h=document.createElement("h3"); h.textContent=groupe;
+  const ul=document.createElement("ul"); ul.className="chips";
+  items.forEach(i=>{ const li=document.createElement("li"); li.textContent=i; ul.appendChild(li); });
+  g.append(h,ul); zc.appendChild(g);
+});
+
+/* Projets + filtres */
+const grille=$("grille"), zf=$("filtres");
+function afficherProjets(cat){
+  grille.replaceChildren();
+  const liste = PROJETS.filter(p=>cat==="Tous"||p.cat===cat);
+  $("vide").hidden = liste.length>0;
+  liste.forEach(p=>{
+    const c=document.createElement("article"); c.className="carte projet";
+    const h=document.createElement("h3"); h.textContent=p.titre;
+    const d=document.createElement("p"); d.textContent=p.desc;
+    const l=document.createElement("div"); l.className="liens";
+    [["Code",p.code],["Démo",p.demo]].forEach(([nom,url])=>{
+      if(!url) return;
+      const a=document.createElement("a"); a.textContent=nom; a.href=url;
+      if(url!=="#"){ a.target="_blank"; a.rel="noopener noreferrer"; }
+      l.appendChild(a);
+    });
+    c.append(h,d,l); grille.appendChild(c);
+  });
+}
+["Tous",...new Set(PROJETS.map(p=>p.cat))].forEach((cat,i)=>{
+  const b=document.createElement("button"); b.type="button"; b.textContent=cat;
+  b.setAttribute("aria-pressed", String(i===0));
+  b.addEventListener("click",()=>{
+    zf.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed","false"));
+    b.setAttribute("aria-pressed","true"); afficherProjets(cat);
+  });
+  zf.appendChild(b);
+});
+afficherProjets("Tous");
+
+/* Copier le courriel */
+$("copier").addEventListener("click",async()=>{
+  try{ await navigator.clipboard.writeText(CONFIG.email); toast("Courriel copié"); }
+  catch(e){ toast("Copie impossible : "+CONFIG.email); }
+});
+
+/* Réseaux */
+const zr=$("reseaux");
+[["GitHub",CONFIG.github],["LinkedIn",CONFIG.linkedin],["Courriel","mailto:"+CONFIG.email]].forEach(([n,u])=>{
+  if(!u||u==="mailto:") return;
+  const a=document.createElement("a"); a.href=u; a.textContent=n;
+  if(!u.startsWith("mailto:")){ a.target="_blank"; a.rel="noopener noreferrer"; }
+  zr.appendChild(a);
+});
+
+/* Retour en haut */
+const haut=$("haut");
+addEventListener("scroll",()=>haut.classList.toggle("visible",scrollY>400),{passive:true});
+haut.addEventListener("click",()=>scrollTo({top:0}));
+
+/* Formulaire */
+const f=$("formulaire"), st=$("statut"), bt=$("envoyer");
+$("message").addEventListener("input",e=>{ $("nb").textContent=e.target.value.length; });
+function erreur(champ,id,txt){ $(id).textContent=txt; champ.setAttribute("aria-invalid",txt?"true":"false"); return !txt; }
+function valider(){
+  const n=$("nom"), c=$("courriel"), m=$("message");
+  const a=erreur(n,"e-nom", n.value.trim().length<2 ? "Entrez votre nom." : "");
+  const b=erreur(c,"e-courriel", /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.value.trim()) ? "" : "Entrez un courriel valide.");
+  const d=erreur(m,"e-message", m.value.trim().length<10 ? "Écrivez au moins 10 caractères." : "");
+  return a&&b&&d;
+}
+f.addEventListener("submit",async e=>{
+  e.preventDefault();
+  st.className=""; st.textContent="";
+  if(!valider()) return;
+  if(CONFIG.cleWeb3Forms==="VOTRE_CLE_WEB3FORMS"){
+    st.className="erreur"; st.textContent="Formulaire non configuré : ajoutez votre clé Web3Forms dans CONFIG."; return;
+  }
+  bt.disabled=true; st.textContent="Envoi en cours…";
+  try{
+    const data=Object.fromEntries(new FormData(f));
+    data.access_key=CONFIG.cleWeb3Forms;
+    data.subject="Nouveau message depuis mon portfolio";
+    if(CONFIG.clePublique.trim()){
+      if(typeof openpgp==="undefined") throw new Error("Bibliothèque de chiffrement non chargée");
+      const cle=await openpgp.readKey({armoredKey:CONFIG.clePublique.trim()});
+      const clair=JSON.stringify({nom:data.name,courriel:data.email,message:data.message});
+      data.message=await openpgp.encrypt({message:await openpgp.createMessage({text:clair}),encryptionKeys:cle});
+      data.name="Visiteur (message chiffré)";
+      delete data.email;
+      data.subject="Message chiffré depuis mon portfolio";
+    }
+    const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)});
+    const j=await r.json();
+    if(!j.success) throw new Error(j.message);
+    st.className="ok"; st.textContent="Message envoyé. Merci !";
+    f.reset(); $("nb").textContent="0";
+  }catch(err){
+    st.className="erreur"; st.textContent="Envoi impossible. Vérifiez votre connexion et réessayez.";
+  }finally{ bt.disabled=false; }
+});
+
+if(CONFIG.clePublique.trim()){
+  const note=document.createElement("p");
+  note.className="vide"; note.style.margin="0";
+  note.textContent="🔒 Votre message est chiffré dans votre navigateur avant l'envoi : seule Wendy peut le lire.";
+  bt.before(note);
+}
+
+$("annee").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
